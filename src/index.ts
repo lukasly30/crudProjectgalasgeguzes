@@ -1,9 +1,15 @@
 import { serve } from "bun";
 import index from "./index.html";
+import { authHandler } from "./api/auth";
+import { usersHandler } from "./api/users";
+import { adminHandler } from "./api/admin";
 
 const server = serve({
   routes: {
-    // Serve index.html for all unmatched routes.
+    "/api/auth/*": async (req: Request) => await authHandler(req),
+    "/api/admin/*": async (req: Request) => await adminHandler(req),
+    "/api/users/*": async (req: Request) => await usersHandler(req),
+    "/api/posts/*": async (req: Request) => await (await import("./api/posts")).postsHandler(req),
     "/*": index,
   },
 
